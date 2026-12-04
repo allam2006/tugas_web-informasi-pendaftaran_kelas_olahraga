@@ -1,1 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang & Kontak — IronPulse Gym</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-question {
+      width: 100%; text-align: left; background: none; border: none;
+      color: var(--text); font-weight: 600; font-size: 1rem; cursor: pointer;
+      display: flex; justify-content: space-between;
+    }
+    .faq-answer { display: none; margin-top: 8px; color: var(--muted); }
+    .faq-item.open .faq-answer { display: block; }
+  </style>
+</head>
+<body>
+  <header id="navbar"></header>
 
+  <main class="container">
+    <section class="grid">
+      <div>
+        <h1>Tentang IronPulse Gym</h1>
+        <p style="margin-bottom:16px;">Berdiri sejak 2022, IronPulse hadir sebagai ruang kebugaran inklusif dengan peralatan modern dan komunitas yang suportif.</p>
+        <p><strong>Alamat:</strong> Jl. Sudirman No. 45, Jakarta Pusat</p>
+        <p><strong>Jam Buka:</strong> Senin–Minggu, 06:00 – 22:00 WIB</p>
+        <p><strong>Telepon:</strong> (021) 555-0192</p>
+      </div>
+      <div>
+        <iframe
+          src="https://www.google.com/maps?q=Jakarta+Pusat&output=embed"
+          width="100%" height="260" style="border:0; border-radius:10px;" loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Pertanyaan Umum (FAQ)</h2>
+        <div class="faq-item">
+          <button class="faq-question">Apakah pemula boleh ikut semua kelas? <span>+</span></button>
+          <p class="faq-answer">Boleh. Instruktur akan menyesuaikan intensitas dan beban sesuai kemampuan masing-masing peserta.</p>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Apakah bisa coba latihan dulu sebelum daftar? <span>+</span></button>
+          <p class="faq-answer">Bisa, pilih opsi "Trial Kelas Harian" di halaman Paket & Pendaftaran.</p>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Apakah tersedia loker dan kamar mandi? <span>+</span></button>
+          <p class="faq-answer">Ya, loker digital, ruang ganti, dan shower air hangat tersedia gratis untuk seluruh member.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Kirim Pesan</h2>
+        <form id="form-kontak">
+          <input type="text" id="k-nama" required placeholder="Nama kamu">
+          <input type="email" id="k-email" required placeholder="Email kamu">
+          <textarea id="k-pesan" rows="4" required placeholder="Tulis pertanyaan atau masukan..."></textarea>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p id="kontak-status" style="margin-top:10px; font-weight:600;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+  <script src="js/main.js"></script>
+  <script src="js/kontak.js"></script>
+</body>
+</html>
