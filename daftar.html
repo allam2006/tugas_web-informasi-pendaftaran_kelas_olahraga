@@ -14,26 +14,51 @@
       <h1>Paket Kelas</h1>
       <div style="margin-bottom:24px; display:flex; align-items:center; gap:10px;">
         <span>Bulanan</span>
-        <input type="checkbox" id="billing-toggle" style="width:auto; margin:0; transform:scale(1.3);">
-        <span>Tahunan (Hemat 20%)</span>
+        <input
+          type="checkbox"
+          id="billing-toggle"
+          style="width:auto; margin:0; transform:scale(1.3);"
+        >
+        <span>Tahunan (Hemat 25%)</span>
       </div>
 
       <div class="grid">
         <div class="card">
           <h3>Basic</h3>
-          <h2 class="price-val" data-month="Rp 300.000/bln" data-year="Rp 2.880.000/thn">Rp 300.000/bln</h2>
+          <h2
+            class="price-val"
+            data-package="Member Basic"
+            data-month="Rp 300.000/bln"
+            data-year="Rp 2.700.000/thn"
+          >Rp 300.000/bln</h2>
           <p>Akses alat gym sepuasnya (06:00–17:00)</p>
         </div>
-        <div class="card" style="border-color:var(--primary);">
+        <div class="card" style="border-color: var(--primary);">
           <span class="badge">Populer</span>
           <h3>Pro</h3>
-          <h2 class="price-val" data-month="Rp 500.000/bln" data-year="Rp 4.800.000/thn">Rp 500.000/bln</h2>
+          <h2
+            class="price-val"
+            data-package="Member Pro"
+            data-month="Rp 500.000/bln"
+            data-year="Rp 4.500.000/thn"
+          >Rp 500.000/bln</h2>
           <p>Akses 24 jam + semua kelas harian</p>
         </div>
         <div class="card">
           <h3>VIP</h3>
-          <h2 class="price-val" data-month="Rp 850.000/bln" data-year="Rp 8.160.000/thn">Rp 850.000/bln</h2>
+          <h2
+            class="price-val"
+            data-package="Member VIP"
+            data-month="Rp 850.000/bln"
+            data-year="Rp 7.650.000/thn"
+          >Rp 850.000/bln</h2>
           <p>Semua fitur Pro + 4 sesi Personal Trainer/bln</p>
+        </div>
+        <div class="card">
+          <h3>Paket Harian</h3>
+          <p>2 hari — Rp 50.000</p>
+          <p>5 hari — Rp 75.000</p>
+          <p>7 hari — Rp 100.000</p>
         </div>
       </div>
     </section>
@@ -42,33 +67,109 @@
       <div class="card">
         <h2>Form Pendaftaran</h2>
         <form id="form-daftar" novalidate>
-          <label>Nama Lengkap</label>
-          <input type="text" id="nama" required placeholder="Contoh: M.Allam Megumi Putra">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" required>
 
-          <label>Email</label>
-          <input type="email" id="email" required placeholder="@email.com">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
 
-          <label>No. WhatsApp</label>
-          <input type="tel" id="hp" required placeholder="0812xxxxxxxx">
+          <label for="hp">No. WhatsApp</label>
+          <input type="tel" id="hp" required>
 
           <label>Pilihan Paket / Kelas</label>
           <select id="paket">
             <option value="Member Basic">Member Basic</option>
             <option value="Member Pro">Member Pro</option>
             <option value="Member VIP">Member VIP</option>
-            <option value="Trial Kelas Harian">Trial Kelas Harian</option>
+            <option value="Paket Harian">Paket Harian</option>
           </select>
 
-          <p id="form-error" style="color:var(--primary); margin-bottom:10px; font-size:0.9rem;"></p>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Konfirmasi Pendaftaran</button>
+          <div id="durasi-harian-field" style="display:none;">
+            <label for="durasi-harian">Durasi Paket Harian</label>
+            <select id="durasi-harian">
+              <option value="2 hari">2 hari — Rp 50.000</option>
+              <option value="5 hari">5 hari — Rp 75.000</option>
+              <option value="7 hari">7 hari — Rp 100.000</option>
+            </select>
+          </div>
+
+          <div id="periode-field">
+            <label for="periode">Periode Pembayaran</label>
+            <select id="periode" required>
+              <option value="Bulanan">Bulanan</option>
+              <option value="Tahunan">Tahunan</option>
+            </select>
+          </div>
+
+          <label for="metode-pembayaran">Metode Pembayaran</label>
+          <select id="metode-pembayaran" required>
+            <option value="Transfer bank">Transfer bank</option>
+            <option value="Tunai">Tunai</option>
+            <option value="QRIS">QRIS</option>
+            <option value="Kartu debit/kredit">Kartu debit/kredit</option>
+          </select>
+
+          <label for="tanggal-mulai">Tanggal Dimulai</label>
+          <input type="date" id="tanggal-mulai" required>
+
+          <p
+            id="form-error"
+            style="color: var(--primary); margin-bottom: 10px; font-size: 0.9rem;"
+          ></p>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Konfirmasi Pendaftaran
+          </button>
         </form>
+        <template id="payment-instructions">
+          <div class="payment-instructions">
+            <h3>Instruksi Pembayaran</h3>
+            <div class="payment-info" data-payment-method="Transfer bank">
+              <h4>Transfer Bank</h4>
+              <p><strong>Nominal yang harus dibayar: <span data-nominal></span></strong></p>
+              <p>Transfer dapat dilakukan dari bank mana pun (antarbank).</p>
+              <p><strong>Nomor rekening tujuan: 12345678910</strong></p>
+            </div>
+            <div class="qris-demo" data-payment-method="QRIS">
+              <p><strong>QRIS (Contoh Demo)</strong></p>
+              <p><strong>Nominal yang harus dibayar: <span data-nominal></span></strong></p>
+              <svg viewBox="0 0 210 210" role="img" aria-label="Ilustrasi kode QR demo, bukan kode pembayaran">
+                <rect width="210" height="210" fill="#fff"/>
+                <g fill="#18181b">
+                  <path d="M20 20h70v70H20z M140 20h50v10h-50z M140 30h10v40h-10z M180 30h10v40h-10z M150 70h30v10h-30z M20 140h70v50H20z"/>
+                  <path d="M100 20h10v10h-10z M120 20h10v20h-10z M100 40h20v10h-20z M110 60h20v10h-20z M100 80h20v10h-20z M130 90h10v20h-10z M150 90h20v10h-20z M180 90h10v20h-10z M100 100h20v10h-20z M150 110h10v20h-10z M170 110h20v10h-20z M100 120h10v20h-10z M120 130h20v10h-20z M170 130h20v10h-20z M100 150h20v10h-20z M130 150h10v20h-10z M150 150h20v10h-20z M180 150h10v20h-10z M100 170h10v20h-10z M120 180h20v10h-20z M150 180h20v10h-20z"/>
+                </g>
+                <g fill="#fff">
+                  <path d="M30 30h50v50H30z M150 30h30v30h-30z M30 150h50v30H30z"/>
+                </g>
+                <g fill="#18181b">
+                  <path d="M40 40h30v30H40z M160 40h10v10h-10z M40 160h30v10H40z"/>
+                </g>
+              </svg>
+              <p>Ilustrasi saja — QR ini tidak dapat digunakan untuk membayar.</p>
+            </div>
+            <div class="payment-info" data-payment-method="Tunai">
+              <h4>Tunai</h4>
+              <p><strong>Nominal yang harus dibayar: <span data-nominal></span></strong></p>
+              <p>Konfirmasikan pembayaran kepada petugas UMPRI Gym.</p>
+            </div>
+            <div class="payment-info" data-payment-method="Kartu debit/kredit">
+              <h4>Kartu debit/kredit</h4>
+              <p><strong>Nominal yang harus dibayar: <span data-nominal></span></strong></p>
+              <p>Konfirmasikan pembayaran kepada petugas UMPRI Gym.</p>
+            </div>
+          </div>
+        </template>
       </div>
 
       <div>
-        <div id="bukti-booking" class="card" style="display:none; margin-bottom:20px; border-color:var(--primary);"></div>
+        <div
+          id="bukti-booking"
+          class="card"
+          style="display: none; margin-bottom: 20px; border-color: var(--primary);"
+        ></div>
         <div class="card">
           <h3>Riwayat Pendaftaran</h3>
-          <div id="riwayat-list" style="margin-top:12px;"></div>
+          <div id="riwayat-list" style="margin-top: 12px;"></div>
         </div>
       </div>
     </section>
