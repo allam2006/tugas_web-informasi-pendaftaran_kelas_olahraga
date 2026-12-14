@@ -1,54 +1,49 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const page = location.pathname.split("/").pop() || "index.html";
+// UMPRI GYM - JavaScript bersama (mode gelap + menu seluler). Pakai di semua halaman.
+const root = document.documentElement;
+const tombolTema = document.getElementById('tema');
 
-  // Inject Navbar (Bootstrap navbar + offcanvas)
-  const nav = document.getElementById("navbar");
-  if (nav) {
-    const link = (href, label) => `
-          <li class="nav-item"><a href="${href}" class="nav-link ${page === href ? 'active' : ''}"${page === href ? ' aria-current="page"' : ''}>${label}</a></li>`;
+function perbaruiLabelTema() {
+  tombolTema.textContent = root.classList.contains('dark') ? 'Mode terang' : 'Mode gelap';
+}
+perbaruiLabelTema();
 
-    nav.className = "navbar sticky-top border-bottom";
-    nav.innerHTML = `
-      <div class="container">
-        <a href="index.html" class="navbar-brand d-inline-flex align-items-center gap-2 fw-bolder fs-5 m-0 p-0" aria-label="UMPRI GYM">
-          <img src="asset/img.png" alt="" width="38" height="38" class="object-fit-contain">
-          <span class="logo-name">UMPRI GYM</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#primary-navigation" aria-controls="primary-navigation" aria-label="Buka menu navigasi">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      </div>`;
+tombolTema.addEventListener('click', () => {
+  root.classList.toggle('dark');
+  try {
+    localStorage.setItem('tema', root.classList.contains('dark') ? 'gelap' : 'terang');
+  } catch (e) { /* penyimpanan tidak tersedia, abaikan */ }
+  perbaruiLabelTema();
+});
 
-    // Offcanvas diletakkan di luar navbar sticky agar tidak tertutup backdrop
-    const drawer = document.createElement("div");
-    drawer.className = "offcanvas offcanvas-end";
-    drawer.id = "primary-navigation";
-    drawer.tabIndex = -1;
-    drawer.setAttribute("aria-labelledby", "primary-navigation-label");
-    drawer.innerHTML = `
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="primary-navigation-label">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup menu navigasi"></button>
-      </div>
-      <div class="offcanvas-body">
-        <ul class="navbar-nav gap-1">${link("index.html", "Beranda")}${link("jadwal.html", "Jadwal")}${link("instruktur.html", "Instruktur")}${link("daftar.html", "Paket & Daftar")}${link("kontak.html", "Kontak")}
-        </ul>
-      </div>`;
-    nav.after(drawer);
-  }
+const tombolMenu = document.getElementById('menu-btn');
+const menu = document.getElementById('menu');
+tombolMenu.addEventListener('click', () => {
+  const tertutup = menu.classList.toggle('hidden');
+  tombolMenu.setAttribute('aria-expanded', String(!tertutup));
+});
 
-  // Inject Footer
-  const footer = document.getElementById("footer");
-  if (footer) {
-    footer.className = "footer border-top py-4 text-center mt-4";
-    footer.innerHTML = `
-      <div class="container">
-        <p>&copy; 2026 UMPRI GYM.</p>
-      </div>`;
-  }
+// ---- Kelas hari ini (data contoh, samakan dengan halaman Jadwal Kelas) ----
+const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const jadwal = {
+  0: [['08.00', 'Kardio'], ['16.00', 'Yoga']],
+  1: [['06.30', 'Strength'], ['16.00', 'Kardio'], ['18.30', 'Boxing']],
+  2: [['07.00', 'Yoga'], ['17.00', 'Strength'], ['19.00', 'Kardio']],
+  3: [['06.30', 'Kardio'], ['16.30', 'Boxing'], ['18.30', 'Yoga']],
+  4: [['07.00', 'Strength'], ['17.00', 'Yoga'], ['19.00', 'Boxing']],
+  5: [['06.30', 'Boxing'], ['16.00', 'Strength'], ['18.00', 'Kardio']],
+  6: [['08.00', 'Yoga'], ['09.30', 'Strength'], ['16.00', 'Boxing']]
+};
 
-  // Carousel keunggulan di Beranda kini memakai Bootstrap Carousel (lihat index.html)
+const sekarang = new Date();
+const menitSekarang = sekarang.getHours() * 60 + sekarang.getMinutes();
+document.getElementById('nama-hari').textContent = namaHari[sekarang.getDay()];
 
-  document.documentElement.removeAttribute("data-theme");
-  localStorage.removeItem("theme");
+const daftar = document.getElementById('kelas-hari-ini');
+jadwal[sekarang.getDay()].forEach(([jam, nama]) => {
+  const [j, m] = jam.split('.').map(Number);
+  const sudahLewat = j * 60 + m < menitSekarang;
+  const li = document.createElement('li');
+  li.className = 'flex justify-between py-2' + (sudahLewat ? ' kelas-lewat' : '');
+  li.innerHTML = `<span class="font-semibold">${nama}</span><span>${jam} WIB</span>`;
+  daftar.appendChild(li);
 });
