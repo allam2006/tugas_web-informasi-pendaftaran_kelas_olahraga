@@ -1,89 +1,62 @@
-const kelasData = [
-  {
-    id: 1,
-    nama: "HIIT Burn",
-    kategori: "Cardio",
-    hari: "Senin",
-    jam: "07:00 - 08:00",
-    instruktur: "Budi Santoso",
-    kuota: 20,
-    deskripsi: "Latihan interval intensitas tinggi untuk membakar kalori maksimal."
-  },
-  {
-    id: 2,
-    nama: "Vinyasa Flow",
-    kategori: "Yoga",
-    hari: "Selasa",
-    jam: "18:00 - 19:00",
-    instruktur: "Sinta Dewi",
-    kuota: 15,
-    deskripsi: "Aliran pose yoga untuk fleksibilitas, keseimbangan, dan pernapasan."
-  },
-  {
-    id: 3,
-    nama: "Power Lifting",
-    kategori: "Strength",
-    hari: "Rabu",
-    jam: "19:00 - 20:30",
-    instruktur: "Dimas Pratama",
-    kuota: 12,
-    deskripsi: "Fokus teknik squat, bench press, dan deadlift untuk kekuatan otot."
-  },
-  {
-    id: 5,
-    nama: "Morning Cardio",
-    kategori: "Cardio",
-    hari: "Jumat",
-    jam: "06:30 - 07:30",
-    instruktur: "Budi Santoso",
-    kuota: 25,
-    deskripsi: "Kardio ritmis untuk meningkatkan stamina sebelum beraktivitas."
-  },
-  {
-    id: 6,
-    nama: "Full Body Strength",
-    kategori: "Strength",
-    hari: "Sabtu",
-    jam: "09:00 - 10:30",
-    instruktur: "Dimas Pratama",
-    kuota: 15,
-    deskripsi: "Latihan beban menyeluruh untuk semua kelompok otot utama."
-  },
-  {
-    id: 7,
-    nama: "Sunday Stretch Yoga",
-    kategori: "Yoga",
-    hari: "Minggu",
-    jam: "08:00 - 09:00",
-    instruktur: "Sinta Dewi",
-    kuota: 20,
-    deskripsi: "Pemulihan otot dan relaksasi ringan di akhir pekan."
-  }
-];
+const instList = document.getElementById("instruktur-list");
+const filterBtns = document.querySelectorAll(".filter-btn");
+const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("modal-instruktur"));
+const modalBody = document.getElementById("modal-inst-body");
 
-const instrukturData = [
-  {
-    id: 1,
-    nama: "Budi Santoso",
-    kategori: "Cardio",
-    sertifikasi: "ACE Certified PT",
-    foto: "assets/inst-budi.jpg",
-    bio: "Berpengalaman 7 tahun melatih daya tahan kardiovaskular dan manajemen berat badan."
-  },
-  {
-    id: 2,
-    nama: "Sinta Dewi",
-    kategori: "Yoga",
-    sertifikasi: "RYT-500 Yoga Alliance",
-    foto: "assets/inst-sinta.jpg",
-    bio: "Spesialis mobilitas sendi, koreksi postur, dan Vinyasa Yoga."
-  },
-  {
-    id: 3,
-    nama: "Dimas Pratama",
-    kategori: "Strength",
-    sertifikasi: "NSCA-CSCS",
-    foto: "assets/inst-dimas.jpg",
-    bio: "Fokus pada hipertrofi otot dan teknik angkat beban berbasis sains."
-  }
-];
+function renderInstruktur(kat = "Semua") {
+  const filtered = kat === "Semua"
+    ? instrukturData
+    : instrukturData.filter((i) => i.kategori === kat);
+
+  instList.innerHTML = filtered.map((i) => `
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <img
+            src="${i.foto}"
+            alt="${i.nama}"
+            class="w-100 rounded object-fit-cover bg-secondary-subtle mb-3"
+            style="aspect-ratio: 4 / 3;"
+            onerror="this.src='https://placehold.co/400x300/1b2f73/ffffff?text=${encodeURIComponent(i.nama)}'"
+          >
+          <div><span class="badge badge-brand rounded-pill fw-normal mb-2">${i.kategori}</span></div>
+          <h3 class="h4">${i.nama}</h3>
+          <p class="text-body-secondary mb-3">${i.sertifikasi}</p>
+          <div class="mt-auto">
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="openBio(${i.id})">Bio &amp; Jadwal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openBio(id) {
+  const inst = instrukturData.find((i) => i.id === id);
+  if (!inst) return;
+  const jadwalMengajar = kelasData.filter((k) => k.instruktur === inst.nama);
+
+  const listJadwal = jadwalMengajar.length
+    ? jadwalMengajar.map((k) => `<li>${k.nama} — ${k.hari} (${k.jam})</li>`).join("")
+    : "<li>Belum ada jadwal minggu ini.</li>";
+
+  modalBody.innerHTML = `
+    <span class="badge badge-brand rounded-pill fw-normal mb-2">${inst.kategori}</span>
+    <h2 class="h3 mb-2">${inst.nama}</h2>
+    <p class="mb-2"><strong>Sertifikasi:</strong> ${inst.sertifikasi}</p>
+    <p class="my-3">${inst.bio}</p>
+    <h4 class="h6 fw-bold">Jadwal Mengajar:</h4>
+    <ul class="ps-3 mt-1 mb-0">${listJadwal}</ul>
+  `;
+  modal.show();
+}
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderInstruktur(btn.dataset.kat);
+  });
+});
+
+renderInstruktur();
