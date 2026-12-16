@@ -1,124 +1,121 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-6">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UMPRI GYM | Gym kampus di Pringsewu</title>
-  <script>
-    try {
-      if (localStorage.getItem('tema') === 'gelap') {
-        document.documentElement.classList.add('dark');
-        document.documentElement.setAttribute('data-bs-theme', 'dark');
-      }
-    } catch (e) {}
-  </script>
+  <script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-beranda">
-  <header id="navbar"></header>
+<body>
+
+  <!-- NAVBAR: salin blok ini apa adanya ke halaman lain, ubah aria-current ke halaman aktif -->
+  <header class="bg-bar">
+    <div class="w-full px-5 md:px-8 py-3 flex items-center justify-between gap-6">
+      <a href="index.html" class="font-display text-2xl font-extrabold text-white" style="color:#fff">UMPRI GYM</a>
+      <nav class="hidden md:flex gap-8 text-sm font-semibold" aria-label="Menu utama">
+        <a class="nav-link" href="index.html" aria-current="page">Beranda</a>
+        <a class="nav-link" href="jadwal.html">Jadwal Kelas</a>
+        <a class="nav-link" href="instruktur.html">Instruktur</a>
+        <a class="nav-link" href="paket-pendaftaran.html">Paket &amp; Pendaftaran</a>
+        <a class="nav-link" href="kontak.html">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="tema" class="text-sm underline underline-offset-4" type="button">Mode gelap</button>
+        <a href="paket-pendaftaran.html" class="btn btn-lime hidden sm:inline-block text-sm">Daftar</a>
+        <button id="menu-btn" class="md:hidden text-sm font-semibold border border-white/40 rounded px-3 py-1" aria-expanded="false" aria-controls="menu" type="button">Menu</button>
+      </div>
+    </div>
+    <nav id="menu" class="hidden md:hidden px-5 pb-4 flex flex-col gap-3 text-sm font-semibold" aria-label="Menu seluler">
+      <a href="index.html">Beranda</a>
+      <a href="jadwal.html">Jadwal Kelas</a>
+      <a href="instruktur.html">Instruktur</a>
+      <a href="paket-pendaftaran.html">Paket &amp; Pendaftaran</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+  </header>
 
   <main>
     <!-- HERO -->
-    <section class="container py-5">
-      <div class="row g-5 align-items-start">
-        <div class="col-lg-7">
-          <h1 class="display-4 fw-bold mb-4">Latihan sebelum kuliah, atau setelah kelas terakhir.</h1>
-          <p class="lead text-muted-custom mb-4" style="max-width: 34rem;">
-            UMPRI GYM di Pringsewu buka setiap hari pukul 06.00 sampai 22.00 WIB. Ada area beban, area kardio, dan empat jenis kelas yang dipandu instruktur dari gerakan paling dasar.
-          </p>
-          <div class="d-flex flex-wrap align-items-center gap-4 mb-5">
-            <a href="daftar.html" class="btn btn-brand">Lihat paket</a>
-            <a href="jadwal.html" class="link-ul">Jadwal kelas lengkap</a>
-          </div>
-
-          <!-- Kelas hari ini: diisi otomatis oleh js/main.js -->
-          <div class="border-top border-line pt-4" style="max-width: 28rem;">
-            <h2 class="h5 fw-bold mb-3"><span id="nama-hari">Hari ini</span>, kelas yang jalan</h2>
-            <ul id="kelas-hari-ini" class="list-unstyled mb-0"></ul>
-          </div>
+    <section class="w-full px-5 md:px-8 pt-5 pb-3 md:pt-6 grid md:grid-cols-12 gap-5 items-start">
+      <div class="md:col-span-7">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold">Latihan sebelum kuliah, atau setelah kelas terakhir.</h1>
+        <p class="mt-3.5 text-lg text-muted">UMPRI GYM di Pringsewu buka setiap hari pukul 06.00 sampai 22.00 WIB. Ada area beban, area kardio, dan empat jenis kelas yang dipandu instruktur dari gerakan paling dasar.</p>
+        <div class="mt-3 flex flex-wrap items-center gap-4">
+          <a href="daftar.html" class="btn">Lihat paket</a>
+          <a href="jadwal.html" class="link-ul">Jadwal kelas</a>
         </div>
 
-        <figure class="col-lg-5 mt-lg-4 mb-0">
-          <div class="foto foto-4-5">
-            <span>Taruh foto gym asli di images/hero.jpg</span>
-            <img src="images/hero.jpg" alt="Anggota berlatih di area beban UMPRI GYM" onerror="this.style.display='none'">
-          </div>
-          <figcaption class="mt-2 small text-muted-custom">Area beban, Pringsewu, Lampung</figcaption>
-        </figure>
+        <!-- Kelas hari ini: diisi otomatis oleh js/main.js -->
+        <div class="mt-4 max-w-md border-t border-line pt-3">
+          <h2 class="text-xl font-bold"><span id="nama-hari">Hari ini</span>, kelas yang jalan</h2>
+          <ul id="kelas-hari-ini" class="mt-1 divide-y border-line"></ul>
+        </div>
       </div>
+
+      <figure class="md:col-span-5">
+        <div class="foto aspect-[4/3]"><span>jpg</span>
+          <img src="images/hero.jpg" alt="Anggota berlatih di area beban UMPRI GYM" onerror="this.style.display='none'">
+        </div>
+        <figcaption class="mt-2 text-sm text-muted">Area beban, Pringsewu, Lampung</figcaption>
+      </figure>
     </section>
 
     <!-- FASILITAS -->
-    <section class="bg-surface border-top border-bottom border-line py-5">
-      <div class="container py-md-3">
-        <div class="row g-5 align-items-center">
-          <div class="col-md-6">
-            <div class="foto foto-4-3">
-              <span>Taruh foto area beban di images/area-beban.jpg</span>
-              <img src="images/area-beban.jpg" alt="Rak dumbbell dan bench di UMPRI GYM" onerror="this.style.display='none'">
-            </div>
-          </div>
-          <div class="col-md-6">
-            <h2 class="h1 fw-bold mb-4">Yang ada di dalam</h2>
-            <dl class="mb-0">
-              <div class="py-3 border-bottom border-line">
-                <dt class="h5 fw-bold mb-1">Area beban</dt>
-                <dd class="text-muted-custom mb-0">Dumbbell, bench, dan squat rack untuk latihan beban.</dd>
-              </div>
-              <div class="py-3 border-bottom border-line">
-                <dt class="h5 fw-bold mb-1">Area kardio</dt>
-                <dd class="text-muted-custom mb-0">Treadmill untuk pemanasan atau latihan stamina.</dd>
-              </div>
-              <div class="py-3 border-bottom border-line">
-                <dt class="h5 fw-bold mb-1">Empat jenis kelas</dt>
-                <dd class="text-muted-custom mb-0">Strength, kardio, yoga, dan boxing. Tiap kelas punya sesi untuk pemula.</dd>
-              </div>
-              <div class="py-3">
-                <dt class="h5 fw-bold mb-1">Tim instruktur</dt>
-                <dd class="text-muted-custom mb-0">
-                  Pilih instruktur yang sesuai dengan jenis latihanmu.
-                  <a class="link-ul" href="instruktur.html">Kenalan dulu</a>
-                </dd>
-              </div>
-            </dl>
-          </div>
+    <section class="bg-surface border-y border-line">
+      <div class="w-full px-5 md:px-8 py-4 grid md:grid-cols-2 gap-5 items-start">
+        <div class="foto aspect-[16/9]"><span>jpg</span>
+          <img src="images/area-beban.jpg" alt="Rak dumbbell dan bench di UMPRI GYM" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold">Yang ada di dalam</h2>
+          <dl class="mt-2 divide-y border-line">
+            <div class="py-1"><dt class="font-bold text-lg" style="color:var(--head)">Area beban</dt><dd class="text-muted">Dumbbell, bench, dan squat rack untuk latihan beban.</dd></div>
+            <div class="py-1"><dt class="font-bold text-lg" style="color:var(--head)">Area kardio</dt><dd class="text-muted">Treadmill untuk pemanasan atau latihan stamina.</dd></div>
+            <div class="py-1"><dt class="font-bold text-lg" style="color:var(--head)">Empat jenis kelas</dt><dd class="text-muted">Strength, kardio, yoga, dan boxing. Tiap kelas punya sesi untuk pemula.</dd></div>
+            <div class="py-1"><dt class="font-bold text-lg" style="color:var(--head)">Empat instruktur</dt><dd class="text-muted">Pilih instruktur yang sesuai dengan jenis latihanmu. <a class="link-ul" href="instruktur.html">Kenalan dulu</a></dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONI -->
-    <section class="container py-5">
-      <h2 class="h1 fw-bold mb-4 mb-md-5">Kata member</h2>
-      <div class="row g-4 g-md-5">
-        <div class="col-md-7">
-          <blockquote class="blockquote mb-0">
-            <p class="font-display fs-3 mb-3" style="color: var(--head); line-height: 1.3;">
-              &ldquo;Awalnya ragu karena belum pernah nge-gym. Pelatihnya sabar dan bantu aku mulai dari dasar. Sekarang latihan jadi rutinitas favorit.&rdquo;
-            </p>
-            <footer class="blockquote-footer text-muted-custom mt-2">Rani Putri, kelas strength</footer>
+    <!-- TESTIMONI: ganti dengan komentar asli dari teman/anggota kalau bisa -->
+    <section class="w-full px-5 md:px-8 py-4">
+      <h2 class="text-3xl md:text-4xl font-bold">Kata member</h2>
+      <div class="mt-2 grid md:grid-cols-12 gap-5">
+        <blockquote class="md:col-span-7">
+          <p class="font-display text-2xl md:text-3xl" style="color:var(--head);line-height:1.3">&ldquo;Awalnya ragu karena belum pernah nge-gym. Pelatihnya sabar dan bantu aku mulai dari dasar. Sekarang latihan jadi rutinitas favorit.&rdquo;</p>
+          <footer class="mt-4 text-muted">Rani Putri, kelas strength</footer>
+        </blockquote>
+        <div class="md:col-span-5 divide-y border-line">
+          <blockquote class="pb-3">
+            <p>&ldquo;Kelas boxing-nya seru dan suasananya suportif.&rdquo;</p>
+            <footer class="mt-2 text-sm text-muted">Fajar Ramadhan, kelas boxing</footer>
           </blockquote>
-        </div>
-        <div class="col-md-5">
-          <blockquote class="pb-4 mb-4 border-bottom border-line">
-            <p class="mb-2">&ldquo;Kelas boxing-nya seru dan suasananya suportif.&rdquo;</p>
-            <footer class="small text-muted-custom">— Fajar Ramadhan, kelas boxing</footer>
-          </blockquote>
-          <blockquote class="mb-0">
-            <p class="mb-2">&ldquo;Pilihan jam kelasnya pas sama jadwal kuliahku, jadi gampang diatur. Studionya juga nyaman buat fokus latihan.&rdquo;</p>
-            <footer class="small text-muted-custom">— Dinda Ayu, kelas yoga</footer>
+          <blockquote class="pt-3">
+            <p>&ldquo;Pilihan jam kelasnya pas sama jadwal kuliahku, jadi gampang diatur. Studionya juga nyaman buat fokus latihan.&rdquo;</p>
+            <footer class="mt-2 text-sm text-muted">Dinda Ayu, kelas yoga</footer>
           </blockquote>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="footer"></footer>
+  <!-- FOOTER: salin ke halaman lain -->
+  <footer class="border-t border-line">
+    <div class="w-full px-5 md:px-8 py-5 flex flex-col sm:flex-row gap-4 sm:items-center justify-between text-sm text-muted">
+      <div><strong class="font-display text-lg" style="color:var(--head)">UMPRI GYM</strong><br>Pringsewu, Lampung</div>
+      <nav class="flex gap-5" aria-label="Menu footer">
+        <a href="jadwal.html">Jadwal</a><a href="instruktur.html">Instruktur</a><a href="paket-pendaftaran.html">Paket</a><a href="kontak.html">Kontak</a>
+      </nav>
+      <p>&copy; 2026 UMPRI GYM</p>
+    </div>
+  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
