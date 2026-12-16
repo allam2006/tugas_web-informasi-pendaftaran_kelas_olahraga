@@ -19,7 +19,7 @@ function isPaketHarian(paket) {
 }
 
 function setPricePeriod(isTahunan) {
-  priceVals.forEach(el => {
+  priceVals.forEach((el) => {
     el.textContent = isTahunan ? el.dataset.year : el.dataset.month;
   });
 }
@@ -53,7 +53,7 @@ function getNominal(paket, periode, durasiHarian) {
     return nominalHarian[durasiHarian] || "";
   }
 
-  const price = Array.from(priceVals).find(el => el.dataset.package === paket);
+  const price = Array.from(priceVals).find((el) => el.dataset.package === paket);
   if (!price) return "";
 
   return periode === "Tahunan" ? price.dataset.year : price.dataset.month;
@@ -92,12 +92,12 @@ function renderRiwayat() {
   const data = getRiwayat();
   if (!data.length) {
     riwayatEl.innerHTML = `
-      <p class="text-body-secondary">Belum ada pendaftaran.</p>
+      <p class="text-body-secondary mb-0">Belum ada pendaftaran.</p>
     `;
     return;
   }
 
-  riwayatEl.innerHTML = data.map(item => `
+  riwayatEl.innerHTML = data.map((item) => `
     <div class="py-2 border-bottom small">
       <strong>${escapeHtml(item.kode)}</strong> — ${escapeHtml(item.nama)}<br>
       <span>
@@ -108,7 +108,7 @@ function renderRiwayat() {
   `).join("");
 }
 
-form.addEventListener("submit", e => {
+form.addEventListener("submit", (e) => {
   e.preventDefault();
   const nama = document.getElementById("nama").value.trim();
   const email = document.getElementById("email").value.trim();
@@ -120,26 +120,26 @@ form.addEventListener("submit", e => {
   const tanggalMulai = tanggalMulaiInput.value;
   const nominal = getNominal(paket, periodeInput.value, durasiHarianInput.value);
 
-  if (nama.length < 3) return errEl.textContent = "Nama minimal 3 karakter.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errEl.textContent = "Format email tidak valid.";
-  if (!/^[0-9]{10,14}$/.test(hp)) return errEl.textContent = "Nomor HP harus 10–14 digit angka.";
-  if (!tanggalMulai) return errEl.textContent = "Tanggal dimulai wajib diisi.";
+  if (nama.length < 3) return (errEl.textContent = "Nama minimal 3 karakter.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (errEl.textContent = "Format email tidak valid.");
+  if (!/^[0-9]{10,14}$/.test(hp)) return (errEl.textContent = "Nomor HP harus 10–14 digit angka.");
+  if (!tanggalMulai) return (errEl.textContent = "Tanggal dimulai wajib diisi.");
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const startDate = new Date(`${tanggalMulai}T00:00:00`);
   if (Number.isNaN(startDate.getTime()) || startDate < today) {
-    return errEl.textContent = "Tanggal mulai tidak boleh sebelum hari ini.";
+    return (errEl.textContent = "Tanggal mulai tidak boleh sebelum hari ini.");
   }
-  if (!nominal) return errEl.textContent = "Nominal paket tidak ditemukan.";
+  if (!nominal) return (errEl.textContent = "Nominal paket tidak ditemukan.");
   errEl.textContent = "";
 
   const paymentDetails = paymentInstructions.content.cloneNode(true);
   const selectedPaymentDetails = Array.from(paymentDetails.querySelectorAll("[data-payment-method]"))
-    .find(el => el.dataset.paymentMethod === metodePembayaran);
-  if (!selectedPaymentDetails) return errEl.textContent = "Instruksi metode pembayaran tidak ditemukan.";
+    .find((el) => el.dataset.paymentMethod === metodePembayaran);
+  if (!selectedPaymentDetails) return (errEl.textContent = "Instruksi metode pembayaran tidak ditemukan.");
 
   const nominalEl = selectedPaymentDetails.querySelector("[data-nominal]");
-  if (!nominalEl) return errEl.textContent = "Nominal metode pembayaran tidak tersedia.";
+  if (!nominalEl) return (errEl.textContent = "Nominal metode pembayaran tidak tersedia.");
 
   nominalEl.textContent = nominal;
 
@@ -156,16 +156,16 @@ form.addEventListener("submit", e => {
 
   buktiEl.classList.remove("d-none");
   buktiBodyEl.innerHTML = `
-    <span class="badge rounded-pill fw-normal mb-2">Booking Berhasil</span>
-    <h3>Bukti Pendaftaran: ${escapeHtml(booking.kode)}</h3>
-    <p><strong>Nama:</strong> ${escapeHtml(booking.nama)}</p>
-    <p><strong>Paket:</strong> ${escapeHtml(booking.paket)} (${escapeHtml(booking.periode)})</p>
-    <p><strong>Metode Pembayaran:</strong> ${escapeHtml(booking.metodePembayaran)}</p>
-    <p><strong>Tanggal Dimulai:</strong> ${formatTanggal(booking.tanggalMulai)}</p>
-    <p><strong>Tanggal:</strong> ${escapeHtml(booking.tanggal)}</p>
+    <span class="badge text-bg-success rounded-pill fw-normal mb-2">Booking Berhasil</span>
+    <h3 class="h4">Bukti Pendaftaran: ${escapeHtml(booking.kode)}</h3>
+    <p class="mb-1"><strong>Nama:</strong> ${escapeHtml(booking.nama)}</p>
+    <p class="mb-1"><strong>Paket:</strong> ${escapeHtml(booking.paket)} (${escapeHtml(booking.periode)})</p>
+    <p class="mb-1"><strong>Metode Pembayaran:</strong> ${escapeHtml(booking.metodePembayaran)}</p>
+    <p class="mb-1"><strong>Tanggal Dimulai:</strong> ${formatTanggal(booking.tanggalMulai)}</p>
+    <p class="mb-0"><strong>Tanggal:</strong> ${escapeHtml(booking.tanggal)}</p>
   `;
 
-  paymentDetails.querySelectorAll("[data-payment-method]").forEach(el => {
+  paymentDetails.querySelectorAll("[data-payment-method]").forEach((el) => {
     if (el.dataset.paymentMethod !== booking.metodePembayaran) el.remove();
   });
   buktiBodyEl.append(paymentDetails);
