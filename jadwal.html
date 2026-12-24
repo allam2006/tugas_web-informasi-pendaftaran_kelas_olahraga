@@ -10,26 +10,21 @@
 <body class="page-jadwal">
   <header id="navbar"></header>
 
-  <main class="container py-4">
+  <main class="container">
     <section>
-      <div class="mb-4">
-        <h1 class="fw-bold mb-1">Jadwal Kelas</h1>
-        <p class="text-muted mb-0">Temukan kelas yang sesuai dengan waktu dan tujuan latihanmu.</p>
-      </div>
-
+      <h1>Jadwal Kelas</h1>
       <input
         type="text"
         id="search-kelas"
-        class="form-control shadow-sm mb-3"
+        class="form-control mb-3"
         placeholder="Cari nama kelas, hari, atau instruktur..."
-        aria-label="Cari kelas"
       >
 
       <div class="d-flex flex-wrap gap-2 mb-4">
-        <button class="btn btn-outline-primary rounded-pill px-3 filter-btn active" data-kat="Semua">Semua</button>
-        <button class="btn btn-outline-primary rounded-pill px-3 filter-btn" data-kat="Cardio">Cardio</button>
-        <button class="btn btn-outline-primary rounded-pill px-3 filter-btn" data-kat="Yoga">Yoga</button>
-        <button class="btn btn-outline-primary rounded-pill px-3 filter-btn" data-kat="Strength">Strength</button>
+        <button class="btn btn-outline-primary filter-btn active" data-kat="Semua">Semua</button>
+        <button class="btn btn-outline-primary filter-btn" data-kat="Cardio">Cardio</button>
+        <button class="btn btn-outline-primary filter-btn" data-kat="Yoga">Yoga</button>
+        <button class="btn btn-outline-primary filter-btn" data-kat="Strength">Strength</button>
       </div>
 
       <div id="jadwal-list" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"></div>
@@ -39,11 +34,11 @@
   <!-- Modal Detail Kelas -->
   <div id="modal-kelas" class="modal fade" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow rounded-4">
+      <div class="modal-content">
         <div class="modal-header border-0 pb-0">
           <button type="button" id="close-modal" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div id="modal-body" class="modal-body pt-0 px-4 pb-4"></div>
+        <div id="modal-body" class="modal-body pt-0"></div>
       </div>
     </div>
   </div>
