@@ -18,20 +18,20 @@ function renderJadwal() {
   });
 
   if (!filtered.length) {
-    listEl.innerHTML = '<div class="col-12"><p class="text-muted-custom">Kelas tidak ditemukan.</p></div>';
+    listEl.innerHTML = '<div class="col-12"><p class="text-muted-custom text-center py-4">Kelas tidak ditemukan.</p></div>';
     return;
   }
 
   listEl.innerHTML = filtered.map((k) => `
     <div class="col">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body d-flex flex-column">
-          <div><span class="badge badge-brand rounded-pill fw-normal mb-2">${k.kategori}</span></div>
-          <h3 class="h4">${k.nama}</h3>
+      <div class="card h-100 border-0 shadow-sm rounded-4">
+        <div class="card-body d-flex flex-column p-4">
+          <div><span class="badge badge-brand rounded-pill fw-normal mb-2 px-3 py-1">${k.kategori}</span></div>
+          <h3 class="h5 fw-bold mb-2">${k.nama}</h3>
           <p class="mb-1"><strong>${k.hari}</strong> &bull; ${k.jam}</p>
-          <p class="text-body-secondary mb-3">Instruktur: ${k.instruktur}</p>
+          <p class="text-body-secondary small mb-3">Instruktur: ${k.instruktur}</p>
           <div class="mt-auto">
-            <button type="button" class="btn btn-outline-primary btn-sm" onclick="openDetail(${k.id})">Lihat Detail</button>
+            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="openDetail(${k.id})">Lihat Detail</button>
           </div>
         </div>
       </div>
@@ -43,13 +43,13 @@ function openDetail(id) {
   const k = kelasData.find((item) => item.id === id);
   if (!k) return;
   modalBody.innerHTML = `
-    <span class="badge badge-brand rounded-pill fw-normal mb-2">${k.kategori}</span>
-    <h2 class="h3 mb-3">${k.nama}</h2>
+    <span class="badge badge-brand rounded-pill fw-normal mb-2 px-3 py-1">${k.kategori}</span>
+    <h2 class="h4 fw-bold mb-3">${k.nama}</h2>
     <p class="mb-1"><strong>Jadwal:</strong> ${k.hari}, ${k.jam}</p>
     <p class="mb-1"><strong>Instruktur:</strong> ${k.instruktur}</p>
     <p class="mb-1"><strong>Kuota:</strong> ${k.kuota} peserta</p>
-    <p class="my-3">${k.deskripsi}</p>
-    <a href="daftar.html" class="btn btn-primary">Daftar Kelas Ini</a>
+    <p class="my-3 text-body-secondary">${k.deskripsi}</p>
+    <a href="daftar.html" class="btn btn-primary rounded-pill px-4">Daftar Kelas Ini</a>
   `;
   modal.show();
 }
