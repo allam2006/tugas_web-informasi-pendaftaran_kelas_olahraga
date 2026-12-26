@@ -16,7 +16,7 @@ function renderInstruktur(kat = "Semua") {
             src="${i.foto}"
             alt="${i.nama}"
             class="w-100 rounded object-fit-cover bg-secondary-subtle mb-3"
-            style="aspect-ratio: 4 / 3;"
+            style="aspect-ratio: 4 / 3; object-position: ${i.nama === "Budi Santoso" ? "center 40%" : "center"};"
             onerror="this.src='https://placehold.co/400x300/1b2f73/ffffff?text=${encodeURIComponent(i.nama)}'"
           >
           <div><span class="badge badge-brand rounded-pill fw-normal mb-2">${i.kategori}</span></div>
