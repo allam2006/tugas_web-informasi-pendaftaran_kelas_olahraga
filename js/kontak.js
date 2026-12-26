@@ -1,70 +1,45 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instruktur & Fasilitas — IronPulse Gym</title>
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .inst-img, .galeri-img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      background: var(--border);
-    }
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-  </style>
-</head>
-<body>
-  <header id="navbar"></header>
+// Akordeon FAQ (Bootstrap Collapse) — memperbarui ikon + / −
+document.querySelectorAll(".faq-question").forEach((btn) => {
+  const panel = document.querySelector(btn.dataset.bsTarget);
+  const icon = btn.querySelector("span");
+  if (!panel || !icon) return;
+  panel.addEventListener("show.bs.collapse", () => { icon.textContent = "−"; });
+  panel.addEventListener("hide.bs.collapse", () => { icon.textContent = "+"; });
+});
 
-  <main class="container">
-    <section aria-labelledby="heading-instruktur">
-      <h1 id="heading-instruktur">Tim Instruktur Kami</h1>
-      <div class="filter-group" role="group" aria-label="Filter kategori instruktur">
-        <button type="button" class="btn btn-outline filter-btn active" data-kat="Semua" aria-pressed="true">Semua</button>
-        <button type="button" class="btn btn-outline filter-btn" data-kat="Cardio" aria-pressed="false">Cardio</button>
-        <button type="button" class="btn btn-outline filter-btn" data-kat="Yoga" aria-pressed="false">Yoga</button>
-        <button type="button" class="btn btn-outline filter-btn" data-kat="Strength" aria-pressed="false">Strength</button>
-        <button type="button" class="btn btn-outline filter-btn" data-kat="Boxing" aria-pressed="false">Boxing</button>
-      </div>
-      <div id="instruktur-list" class="grid" aria-live="polite"></div>
-    </section>
+// Form Kontak
+const formKontak = document.getElementById("form-kontak");
+if (formKontak) {
+  formKontak.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-    <section aria-labelledby="heading-galeri">
-      <h2 id="heading-galeri">Galeri Fasilitas Gym</h2>
-      <div class="grid">
-        <div class="card">
-          <img
-            src="assets/gym-weights.jpg"
-            alt="Area Beban"
-            class="galeri-img"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Area+Free+Weights';"
-          >
-          <h3>Area Free Weights</h3>
-        </div>
-        <div class="card">
-          <img
-            src="assets/gym-studio.jpg"
-            alt="Studio Kelas"
-            class="galeri-img"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Studio+Yoga+%26+Cardio';"
-          >
-          <h3>Studio Yoga & Cardio</h3>
-        </div>
-        <div class="card">
-          <img
-            src="assets/gym-ring.jpg"
-            alt="Zona Boxing"
-            class="galeri-img"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='
+    const status = document.getElementById("kontak-status");
+    const nama = document.getElementById("k-nama").value.trim();
+    const email = document.getElementById("k-email").value.trim();
+    const pesan = document.getElementById("k-pesan").value.trim();
+
+    status.classList.remove("text-danger", "text-success");
+
+    if (nama.length < 3) {
+      status.textContent = "Nama minimal 3 karakter.";
+      status.classList.add("text-danger");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = "Format email tidak valid.";
+      status.classList.add("text-danger");
+      return;
+    }
+
+    if (pesan.length < 10) {
+      status.textContent = "Pesan minimal 10 karakter.";
+      status.classList.add("text-danger");
+      return;
+    }
+
+    status.textContent = "Pesan berhasil dikirim. Tim kami akan membalas via email.";
+    status.classList.add("text-success");
+    e.target.reset();
+  });
+}
