@@ -1,4 +1,4 @@
-/* UMPRI GYM - gaya bersama. File ini dipakai semua halaman supaya tampilan seragam. */
+/* UMPRI GYM - Gaya bersama berbasis Bootstrap 5.3 */
 :root {
   --bg: #f7f8fa;
   --surface: #ffffff;
@@ -10,9 +10,17 @@
   --accent: #1b2f73;
   --accent-ink: #ffffff;
   --lime: #5e98cb;
-  --lime-ink: #5e98cb;
+  --lime-ink: #14213d;
+
+  --bs-primary: #1b2f73;
+  --bs-primary-rgb: 27, 47, 115;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-border-color: var(--line);
 }
-.dark {
+
+.dark,
+[data-bs-theme="dark"] {
   --bg: #0e1426;
   --surface: #161e36;
   --ink: #eef1f8;
@@ -22,31 +30,239 @@
   --bar: #0a1020;
   --accent: #5e98cb;
   --accent-ink: #0e1426;
-  --lime-ink: #5e98cb;
+  --lime: #5e98cb;
+  --lime-ink: #0e1426;
+
+  --bs-primary: #5e98cb;
+  --bs-primary-rgb: 94, 152, 203;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-tertiary-bg: var(--surface);
+  --bs-border-color: var(--line);
 }
 
-body { font-family: 'Figtree', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
-h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: var(--head); letter-spacing: -0.01em; line-height: 1.1; }
+body {
+  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-.bg-bar { background: var(--bar); color: #fff; }
-.bg-surface { background: var(--surface); }
-.text-muted { color: var(--muted); }
-.text-lime { color: var(--lime-ink); }
-.border-line { border-color: var(--line); }
+main {
+  flex: 1 0 auto;
+}
 
-.nav-link { padding: .25rem 0; border-bottom: 2px solid transparent; }
-.nav-link:hover, .nav-link[aria-current="page"] { border-bottom-color: var(--lime); }
+h1, h2, h3, h4, .font-display {
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  color: var(--head);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 
-.btn { display: inline-block; padding: .75rem 1.4rem; border-radius: .5rem; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
-.btn:hover { filter: brightness(1.1); }
-.btn-lime { background: var(--lime); color: #14213d; }
-.link-ul { color: var(--head); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lime); text-decoration-thickness: 3px; }
+.bg-bar {
+  background-color: var(--bar) !important;
+  color: #ffffff;
+}
 
-/* Slot foto: kalau file foto belum ada, tampil kotak abu dengan keterangan */
-.foto { position: relative; overflow: hidden; background: var(--line); border-radius: .35rem; }
-.foto span { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; font-size: .85rem; color: var(--muted); }
-.foto img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg-surface {
+  background-color: var(--surface);
+}
 
-.kelas-lewat { color: var(--muted); text-decoration: line-through; }
+.text-muted-custom {
+  color: var(--muted);
+}
 
-:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.border-line {
+  border-color: var(--line) !important;
+}
+
+/* Navbar Bootstrap kustom */
+.navbar-umpri .navbar-brand {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.navbar-umpri .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar-umpri .nav-link:hover,
+.navbar-umpri .nav-link.active,
+.navbar-umpri .nav-link[aria-current="page"] {
+  color: #ffffff;
+  border-bottom-color: var(--lime);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-umpri .nav-link {
+    border-bottom: none;
+    padding: 0.5rem 0;
+  }
+  .navbar-umpri .nav-link.active,
+  .navbar-umpri .nav-link[aria-current="page"] {
+    color: var(--lime);
+  }
+}
+
+/* Tombol & Badge kompatibel dengan Bootstrap 5.3 */
+.btn-brand {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 0.65rem 1.35rem;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  filter: brightness(1.1);
+}
+
+.btn-lime {
+  background-color: var(--lime);
+  border-color: var(--lime);
+  color: #14213d;
+  font-weight: 600;
+}
+
+.btn-lime:hover,
+.btn-lime:focus {
+  background-color: var(--lime);
+  border-color: var(--lime);
+  color: #14213d;
+  filter: brightness(1.08);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  filter: brightness(1.1);
+}
+
+.btn-outline-primary {
+  color: var(--head);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.badge-brand,
+.badge:not([class*="text-bg-"]):not([class*="bg-"]) {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.link-ul {
+  color: var(--head);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+}
+
+.link-ul:hover {
+  opacity: 0.85;
+}
+
+/* Card & Surface agar seragam di mode terang/gelap */
+.card {
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+
+.modal-content {
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+
+/* Slot foto dengan fallback jika gambar belum tersedia */
+.foto {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--line);
+  border-radius: 0.5rem;
+}
+
+.foto-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.foto-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.foto span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.foto img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kelas-lewat {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.faq-question {
+  color: var(--ink);
+}
+
+.footer-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-link:hover {
+  color: var(--head);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
