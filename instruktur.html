@@ -7,8 +7,18 @@
   <link rel="stylesheet" href="css/style.css">
   <style>
     .inst-img, .galeri-img {
-      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-      border-radius: 8px; margin-bottom: 12px; background: var(--border);
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: var(--border);
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
   </style>
 </head>
@@ -16,48 +26,50 @@
   <header id="navbar"></header>
 
   <main class="container">
-    <section>
-      <h1>Tim Instruktur Kami</h1>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;">
-        <button class="btn btn-outline filter-btn active" data-kat="Semua">Semua</button>
-        <button class="btn btn-outline filter-btn" data-kat="Cardio">Cardio</button>
-        <button class="btn btn-outline filter-btn" data-kat="Yoga">Yoga</button>
-        <button class="btn btn-outline filter-btn" data-kat="Strength">Strength</button>
-        <button class="btn btn-outline filter-btn" data-kat="Boxing">Boxing</button>
+    <section aria-labelledby="heading-instruktur">
+      <h1 id="heading-instruktur">Tim Instruktur Kami</h1>
+      <div class="filter-group" role="group" aria-label="Filter kategori instruktur">
+        <button type="button" class="btn btn-outline filter-btn active" data-kat="Semua" aria-pressed="true">Semua</button>
+        <button type="button" class="btn btn-outline filter-btn" data-kat="Cardio" aria-pressed="false">Cardio</button>
+        <button type="button" class="btn btn-outline filter-btn" data-kat="Yoga" aria-pressed="false">Yoga</button>
+        <button type="button" class="btn btn-outline filter-btn" data-kat="Strength" aria-pressed="false">Strength</button>
+        <button type="button" class="btn btn-outline filter-btn" data-kat="Boxing" aria-pressed="false">Boxing</button>
       </div>
-      <div id="instruktur-list" class="grid"></div>
+      <div id="instruktur-list" class="grid" aria-live="polite"></div>
     </section>
 
-    <section>
-      <h2>Galeri Fasilitas Gym</h2>
+    <section aria-labelledby="heading-galeri">
+      <h2 id="heading-galeri">Galeri Fasilitas Gym</h2>
       <div class="grid">
         <div class="card">
-          <img src="assets/gym-weights.jpg" alt="Area Beban" class="galeri-img">
+          <img
+            src="assets/gym-weights.jpg"
+            alt="Area Beban"
+            class="galeri-img"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Area+Free+Weights';"
+          >
           <h3>Area Free Weights</h3>
         </div>
         <div class="card">
-          <img src="assets/gym-studio.jpg" alt="Studio Kelas" class="galeri-img">
+          <img
+            src="assets/gym-studio.jpg"
+            alt="Studio Kelas"
+            class="galeri-img"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Studio+Yoga+%26+Cardio';"
+          >
           <h3>Studio Yoga & Cardio</h3>
         </div>
         <div class="card">
-          <img src="assets/gym-ring.jpg" alt="Zona Boxing" class="galeri-img">
+          <img
+            src="assets/gym-ring.jpg"
+            alt="Zona Boxing"
+            class="galeri-img"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Zona+Boxing+%26+Fungsional';"
+          >
           <h3>Zona Boxing & Fungsional</h3>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- Modal Bio & Jadwal Instruktur -->
-  <div id="modal-instruktur" class="modal">
-    <div class="modal-content">
-      <button id="close-inst-modal" class="modal-close">&times;</button>
-      <div id="modal-inst-body"></div>
-    </div>
-  </div>
-
-  <footer id="footer"></footer>
-  <script src="js/main.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/instruktur.js"></script>
-</body>
-</html>
+    </section
