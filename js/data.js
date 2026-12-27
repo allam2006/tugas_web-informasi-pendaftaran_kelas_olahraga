@@ -83,7 +83,7 @@ const instrukturData = [
     nama: "Dimas Pratama",
     kategori: "Strength",
     sertifikasi: "NSCA-CSCS",
-    foto: "assets/inst-dimas.jpg",
+    foto: "asset/inst-dimas.jpg",
     bio: "Fokus pada hipertrofi otot dan teknik angkat beban berbasis sains."
   }
 ];
