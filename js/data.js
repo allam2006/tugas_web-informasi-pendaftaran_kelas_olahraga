@@ -67,7 +67,7 @@ const instrukturData = [
     nama: "Budi Santoso",
     kategori: "Cardio",
     sertifikasi: "ACE Certified PT",
-    foto: "assets/inst-budi.jpg",
+    foto: "asset/inst-budi.jpg",
     bio: "Berpengalaman 7 tahun melatih daya tahan kardiovaskular dan manajemen berat badan."
   },
   {
@@ -75,7 +75,7 @@ const instrukturData = [
     nama: "Sinta Dewi",
     kategori: "Yoga",
     sertifikasi: "RYT-500 Yoga Alliance",
-    foto: "assets/inst-sinta.jpg",
+    foto: "asset/inst-sinta.jpg",
     bio: "Spesialis mobilitas sendi, koreksi postur, dan Vinyasa Yoga."
   },
   {
